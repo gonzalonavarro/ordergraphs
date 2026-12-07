@@ -378,5 +378,21 @@
    "user": "elarielcl"
   },
   "id": "0028-uni-d9"
+ },
+ {
+  "model": "bi",
+  "d": 8,
+  "edges": 168,
+  "date": "2026-12-07",
+  "contributors": "Manuel Cáceres",
+  "method": "CP-SAT search over graphs encoded by their windows of recent labels",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 5,
+   "user": "elarielcl"
+  },
+  "id": "0029-bi-d8"
  }
 ]

@@ -90,7 +90,7 @@ tracks the smallest complete order graphs known.</p>
 <tr><th scope="row">5</th><td class="num lb">20</td><td class="cl"></td><td class="num best"><a href="#0003-bi-d5">20</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">30</td><td class="cl"></td><td class="num best"><a href="#0022-uni-d5">30</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">6</th><td class="num lb">40</td><td class="cl"></td><td class="num best"><a href="#0016-bi-d6">40</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">60</td><td class="cl"></td><td class="num best"><a href="#0023-uni-d6">60</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">7</th><td class="num lb">70</td><td class="cl"></td><td class="num best"><a href="#0017-bi-d7">77</a></td><td><span class="gap">+10.0%</span></td><td class="num lb">140</td><td class="cl"></td><td class="num best"><a href="#0024-uni-d7">140</a></td><td><span class="tag opt">optimal</span></td></tr>
-<tr><th scope="row">8</th><td class="num lb">168</td><td class="cl"></td><td class="num best"><a href="#0018-bi-d8">187</a></td><td><span class="gap">+11.3%</span></td><td class="num lb">280</td><td class="cl"></td><td class="num best"><a href="#0027-uni-d8">280</a></td><td><span class="tag opt">optimal</span></td></tr>
+<tr><th scope="row">8</th><td class="num lb">168</td><td class="cl"></td><td class="num best"><a href="#0029-bi-d8">168</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">280</td><td class="cl"></td><td class="num best"><a href="#0027-uni-d8">280</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">9</th><td class="num lb">378</td><td class="cl"></td><td class="num best"><a href="#0019-bi-d9">406</a></td><td><span class="gap">+7.4%</span></td><td class="num lb">630</td><td class="cl"></td><td class="num best"><a href="#0028-uni-d9">630</a></td><td><span class="tag opt">optimal</span></td></tr>
 </tbody></table></div>
 <p class="muted">Lower bounds: max<sub><i>m</i></sub> C(<i>d</i>,<i>m</i>)&lceil;<i>m</i>/2&rceil; (bidirectional) and
@@ -147,8 +147,21 @@ listed graph has been checked mechanically for completeness.</p>
 </li></ul>
 </section><section class="cell" id="bi-d8">
 <h3><i>d</i> = 8 <span class="muted">&middot; lower bound 168</span></h3>
-<ul class="entries"><li class="entry best" id="0018-bi-d8">
-<div class="head"><span class="size">187 edges</span><span class="tag">best known</span><span class="who">Ruben Becker, Adrián Gómez-Brandón, Gonzalo Navarro, Nicola Prezza</span><span class="when">2026-11</span></div>
+<ul class="entries"><li class="entry best" id="0029-bi-d8">
+<div class="head"><span class="size">168 edges</span><span class="tag">best known</span><span class="who">Manuel Cáceres</span><span class="when">2026-12-07</span></div>
+<p><b>Method.</b> CP-SAT search over graphs encoded by their windows of recent labels</p><details><summary>Graph (<a href="graphs/0029-bi-d8.txt" download>edge list</a>, verified complete)</summary><pre class="code">24831657: 1[6[3]]5[1[6]]67[5[6[1[23[8[4[2*]]]4]3]]]
+12785634: 4[3[6[5[8[7[2[1*]]]]]]]
+13684752: 2[5[67[4[8[6[1[5[2]]23[1*]5[2[7]]]]]]8]7]
+13728546: 4[8[5]]56[4[5[28[12[7[3[1*]]]3]]]]8[5[2]]
+14276835: 5[3[2[7[4]]6[2[7]]78[6[7[2[34[1*]5]4]]]]]
+43582617: 17[1[6[2[8[3[7[4]]45[3[4*]]7[4[1]]]]]]28]
+57364182: 12[8[1[4[56[3[7[5*]]]7]6]]]4[1[6]]8[4[1]]
+14625387: 7[8[3[45[2[6[4[1*3[8[5]]7[3[8]]8]]]]6]5]]
+15863247: 7[2[6[3]]34[2[3[6[178[5[1*]]]8]]]6[3[8]]]
+16745238: 8[3[2[5[4[7[6[1*]]]]]]]
+18765432: 2[3[4[5[6[7[8[1*]]]]]]]</pre></details>
+</li><li class="entry" id="0018-bi-d8">
+<div class="head"><span class="size">187 edges</span><span class="who">Ruben Becker, Adrián Gómez-Brandón, Gonzalo Navarro, Nicola Prezza</span><span class="when">2026-11</span></div>
 <p><b>Method.</b> ILP with Gurobi&#x27;s large neighborhood search, warm-started from branch and bound</p><p><b>Reference.</b> <a href="https://arxiv.org/abs/2610.39311">R. Becker, A. Gómez-Brandón, G. Navarro, and N. Prezza. Tight Asymptotic Bounds on the Size of Order Graphs. arXiv, 2026.</a></p><details><summary>Graph (<a href="graphs/0018-bi-d8.txt" download>edge list</a>, verified complete)</summary><pre class="code">14367258: 2[7[5[4[1[6[2[8[7[3[1[6[5[2[3[17[8]8]4[7[13[16[5[8]]]8[3[26[4[12[1]5[8[27[2[1]]]]]]]]]]]]]]]4[5[3[126[2[1[8[3[4]]]]]]]]]]]8[7[3]]]8[2[7]]]]]]]5[8[6[2[3[1[7[5[2[6[8[14[1[37[5[3[8[2[4[1[6[7[3[28]]]]6[7[5]]]]4[6]]]]]]7]]]]]8[4[23[2[7[1[6[8]]]]7[5[2[1]]]]]5[1[2[6[7[5[3[1]4]]]]3[6]]4[2[6[3[1[8[7]]8[57[5[1[2[3[8]]6[3[4]8[3[24]]]]6]]]]]]]]]]]7]]47[2[4[1[5]3]]4[1[3[5[2]8[5[2[167[6[3[4[1*2]]]]]]]]5]3]]]]]
 76543218: 1[2[4[8[5[3[6[1]]]]]]]8[1[2[3[4[5[6[17*]8[1]]]]5[4[36]]]]]</pre></details>
 </li><li class="entry" id="0006-bi-d8">
