@@ -346,5 +346,21 @@
   "comment": "",
   "graph": "graph.txt",
   "id": "0026-uni-d9"
+ },
+ {
+  "model": "uni",
+  "d": 8,
+  "edges": 280,
+  "date": "2026-12-07",
+  "contributors": "Manuel Cáceres",
+  "method": "CP-SAT search for graphs with rotation symmetry",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 3,
+   "user": "elarielcl"
+  },
+  "id": "0027-uni-d8"
  }
 ]
