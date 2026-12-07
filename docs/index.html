@@ -73,7 +73,7 @@ worst-case optimal joins in every attribute order; their number of edges is the 
 tracks the smallest complete order graphs known.</p>
 <p>Background and lower bounds: <a href="https://arxiv.org/abs/2610.39311">R. Becker, A. Gómez-Brandón, G. Navarro, and N. Prezza. Tight Asymptotic Bounds on the Size of Order Graphs. arXiv, 2026.</a></p>
 <nav><a href="#bi">Bidirectional results</a><a href="#uni">Unidirectional results</a>
-<a href="#claims">Lower-bound claims</a><a href="#format">Graph format</a><a href="#contribute">Contribute</a></nav>
+<a href="#claims">Claims</a><a href="#format">Graph format</a><a href="#contribute">Contribute</a></nav>
 
 <h2 id="summary">Current best sizes</h2>
 
@@ -292,13 +292,14 @@ listed graph has been checked mechanically for completeness.</p>
 </li></ul>
 </section>
 
-<h2 id="claims">Lower-bound claims</h2>
-<p>Lower bounds cannot be checked mechanically, so claims are listed here as they are received, marked as
-<span class="tag claim">unverified claim</span>, and only used in the table once they have been
-<span class="tag opt">accepted</span> (for example, after peer review or a check by the maintainer). The only
-automatic check is that a claimed bound does not exceed the size of a verified graph.</p>
+<h2 id="claims">Claims</h2>
+<p>Lower bounds and general results (for example, asymptotic ones) cannot be checked mechanically, so they are
+listed here as they are received, marked as <span class="tag claim">unverified claim</span>, until they are
+<span class="tag opt">accepted</span> (for example, after peer review or a check by the maintainer). Only accepted
+lower bounds are used in the table. The only automatic check is that a claimed lower bound does not exceed the
+size of a verified graph.</p>
 <p class="muted">No claims so far.</p>
-<p><a class="button secondary" href="https://github.com/gonzalonavarro/ordergraphs/issues/new?template=lower-bound.yml">Submit a lower-bound claim</a></p>
+<p><a class="button secondary" href="https://github.com/gonzalonavarro/ordergraphs/issues/new?template=lower-bound.yml">Submit a claim</a></p>
 
 <h2 id="format">Graph format</h2>
 <p>Each graph can be downloaded as an edge list: one edge per line, written as the source order and the label,
@@ -326,7 +327,7 @@ Paste the graph in either format above, and add your name, the method, and optio
 comment. The graph is checked automatically within a few minutes, and the result appears here once the
 maintainer approves it.</p>
 <p><a class="button" href="https://github.com/gonzalonavarro/ordergraphs/issues/new?template=new-result.yml">Submit a new result</a></p>
-<p class="muted">Lower bounds are submitted separately; see <a href="#claims">lower-bound claims</a>.</p>
+<p class="muted">Lower bounds and general results are submitted separately; see <a href="#claims">claims</a>.</p>
 
 <footer>Maintained by <a href="https://users.dcc.uchile.cl/~gnavarro/">Gonzalo Navarro</a>. Data and code: <a href="https://github.com/gonzalonavarro/ordergraphs">https://github.com/gonzalonavarro/ordergraphs</a>.</footer>
 </main>
