@@ -1,0 +1,15 @@
+{
+  "model": "bi",
+  "d": 9,
+  "edges": 378,
+  "date": "2026-12-07",
+  "contributors": "Manuel Cáceres",
+  "method": "Lift of the d = 8 graph with 168 edges by a perfect layer of 210 edges found with CP-SAT",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 6,
+    "user": "elarielcl"
+  }
+}

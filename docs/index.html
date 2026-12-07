@@ -91,7 +91,7 @@ tracks the smallest complete order graphs known.</p>
 <tr><th scope="row">6</th><td class="num lb">40</td><td class="cl"></td><td class="num best"><a href="#0016-bi-d6">40</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">60</td><td class="cl"></td><td class="num best"><a href="#0023-uni-d6">60</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">7</th><td class="num lb">70</td><td class="cl"></td><td class="num best"><a href="#0017-bi-d7">77</a></td><td><span class="gap">+10.0%</span></td><td class="num lb">140</td><td class="cl"></td><td class="num best"><a href="#0024-uni-d7">140</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">8</th><td class="num lb">168</td><td class="cl"></td><td class="num best"><a href="#0029-bi-d8">168</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">280</td><td class="cl"></td><td class="num best"><a href="#0027-uni-d8">280</a></td><td><span class="tag opt">optimal</span></td></tr>
-<tr><th scope="row">9</th><td class="num lb">378</td><td class="cl"></td><td class="num best"><a href="#0019-bi-d9">406</a></td><td><span class="gap">+7.4%</span></td><td class="num lb">630</td><td class="cl"></td><td class="num best"><a href="#0028-uni-d9">630</a></td><td><span class="tag opt">optimal</span></td></tr>
+<tr><th scope="row">9</th><td class="num lb">378</td><td class="cl"></td><td class="num best"><a href="#0030-bi-d9">378</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">630</td><td class="cl"></td><td class="num best"><a href="#0028-uni-d9">630</a></td><td><span class="tag opt">optimal</span></td></tr>
 </tbody></table></div>
 <p class="muted">Lower bounds: max<sub><i>m</i></sub> C(<i>d</i>,<i>m</i>)&lceil;<i>m</i>/2&rceil; (bidirectional) and
 <i>d</i>&middot;C(<i>d</i>&minus;1,&lfloor;(<i>d</i>&minus;1)/2&rfloor;) (unidirectional), unless a larger bound has
@@ -194,8 +194,21 @@ listed graph has been checked mechanically for completeness.</p>
 </li></ul>
 </section><section class="cell" id="bi-d9">
 <h3><i>d</i> = 9 <span class="muted">&middot; lower bound 378</span></h3>
-<ul class="entries"><li class="entry best" id="0019-bi-d9">
-<div class="head"><span class="size">406 edges</span><span class="tag">best known</span><span class="who">Ruben Becker, Adrián Gómez-Brandón, Gonzalo Navarro, Nicola Prezza</span><span class="when">2026-11</span></div>
+<ul class="entries"><li class="entry best" id="0030-bi-d9">
+<div class="head"><span class="size">378 edges</span><span class="tag">best known</span><span class="who">Manuel Cáceres</span><span class="when">2026-12-07</span></div>
+<p><b>Method.</b> Lift of the d = 8 graph with 168 edges by a perfect layer of 210 edges found with CP-SAT</p><details><summary>Graph (<a href="graphs/0030-bi-d9.txt" download>edge list</a>, verified complete)</summary><pre class="code">248316579: 1[6[39[5[37]]]]5[1[69[3[7]]]9[3[67]7]]67[5[6[1[23[8[4[2*9[56[5]]]9[2]]9]4[9[8[5]]]]39[38]]]]
+127856349: 4[3[6[5[8[7[2[1*9[1[4]4]]]]9]]9[5[7]]]]
+136847529: 2[5[6[9]7[4[8[6[1[5[29[2]]9[23]]23[1*]5[2[7]]9[125[2]]]9[3[1]]]9[3]]9[6]]8[9]9]79[4]]
+137285469: 4[8[5[9[7]]]]56[4[5[2[9[1]]8[12[7[3[1*9[4[6]]]]9[1[6]]]39]9[7[8]]]]9[4[2]]]8[5[29[6]]]9[4]
+276835149: 34[1[5[3[2[7[4[9[16[1]]]]]6[2[79[1[7]7]]]7[9[26[8]8]]8[6[7[2*4]]]9[6[8]8[2]]]]9[5[68]6]]9[5]]59[3[1]]
+435826179: 17[1[6[2[8[3[7[4]9]4[9[1[3]35]]5[3[4*]9[3[4]]]7[4[19[13]]]9[3]]]]9[5[26]6]]289[6[8]]]
+573641829: 1[9]2[8[1[4[56[3[7[5*9[1[8]]]9[5[8]8[7]]]]7[9[35]]9]6]]9[8[6]]]4[1[69]]8[4[1]9]9
+146253879: 7[8[3[45[2[6[4[1*3[8[5[9[7[12]]]9]9[1]]7[3[8[9]]]89[8]]]9]]6[9[12[45]]]9[2]]5[9]]]
+158632479: 7[2[6[39[45[4]8]]9[3]]34[2[3[6[1[9]7[9]8[5[1*9[7]]]]8[9]9[6]]]]6[3[8]9[23]]]
+167452389: 8[3[2[5[4[7[6[1*9]]]]9[4[5]]]]]9[8[5]]
+187654329: 2[3[4[5[6[7[8[1*9[12[34]4]]]]9[16[7]]]9]]9[3[5]4]]9[23[5]45[2]]</pre></details>
+</li><li class="entry" id="0019-bi-d9">
+<div class="head"><span class="size">406 edges</span><span class="who">Ruben Becker, Adrián Gómez-Brandón, Gonzalo Navarro, Nicola Prezza</span><span class="when">2026-11</span></div>
 <p><b>Method.</b> Connection-aware greedy heuristic on the De Bruijn graph</p><p><b>Reference.</b> <a href="https://arxiv.org/abs/2610.39311">R. Becker, A. Gómez-Brandón, G. Navarro, and N. Prezza. Tight Asymptotic Bounds on the Size of Order Graphs. arXiv, 2026.</a></p><details><summary>Graph (<a href="graphs/0019-bi-d9.txt" download>edge list</a>, verified complete)</summary><pre class="code">219876543: 3[4[5[6[1[9[2[48[47]]]]7[8[1[2[3]3[4[26]]5[4[3[9[6[2[78[4[5]]]7]]]679[6[8[1]]]]]9]9[1[2*3[4[56[2[57[5[9[1]]9[8]]]7]]]4]2[3]3[1]]]9[1[3[2[6[5]]]]]]8[9[3]]9]7[89[8[6[2]]]]8]6[8]]5[67[8[9[1]]]]7[8[9]]]4[35[68]7[3[56[2[5]8[1259]]8[5[1[6[4[27[2[8]8[1]9[2[13[5]5[3[8[6]]8[16[14[1[9]7]]]]]3[2[16[5]8[1]]8[2[45[1[4[37]79[4[3[7[8]]]]]4[6[7[1]]79[6[1[7]7[8]]7[1[2[58]3[6]8]8[2[5]]]]]]6[14[1[3[5[2]]7[3[9]]]7]5[17[1[34[3[8[9]9[2[5[16]]]]9[2[5[8]]]]9]39[3[48]]]]]]]]8]]]79[4[2[3[78[1[9[6[7[2]]]]]]7[8]8[7[13[1[5[4]9[5]]6[9[2]]]5[1[3[6[4[8]9[28[2[15]4[5]]]]]9[3[6[4]]46]]3[6[49[1[7[4]]]]]6]]]]3[8[2[5]5]]]]]9]9[26[12[1[3[4[7]8[5]]4[8[3[5[16[1[2[4[7]7]]9]]]59[3]]]7[3[45[4[8[6]]9[4[2[6[3]]6[8[1[2[5[7]]]27[2[5]3]]]8[1[6[3[2[7[5[49[1[8[3[6]6[2[7[39[1]]]]]]38]]9]]]7[23[2[8[5]]4[59]59[5[6[4[2]]]]]]]7]2[13[6[5[49[1]]]7]]]]]]]4[8[2[1]3[6[59]]5[9[1[2[7[3]]]]]9[3[5[1[2[7[48]8]4]2[4]]]]]]5]]47]7]]]]]5[68[6[3[1]]]9[6]]]]5[6]</pre></details>
 </li></ul>
 </section><h2 id="uni">Unidirectional model</h2><section class="cell" id="uni-d3">
