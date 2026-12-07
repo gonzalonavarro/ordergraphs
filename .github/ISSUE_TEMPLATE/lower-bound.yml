@@ -1,14 +1,24 @@
-name: Lower-bound claim
-description: Report a lower bound on the size of complete order graphs, with a proof or reference.
-title: "Lower-bound claim: "
+name: Claim (lower bound or general result)
+description: Report a lower bound, or a general result such as an asymptotic bound, with a proof or reference.
+title: "Claim: "
 labels: ["lower-bound"]
 body:
   - type: markdown
     attributes:
       value: |
-        Lower bounds cannot be checked automatically. Once the maintainer approves the submission,
-        it is listed on the page as an **unverified claim**, until it is accepted. A bot only checks
-        that the claim is well formed and does not exceed the size of a verified graph.
+        Proofs cannot be checked automatically. Once the maintainer approves the submission, it is
+        listed on the page as an **unverified claim**, until it is accepted. For numeric lower bounds,
+        a bot checks that they do not exceed the size of a verified graph.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Lower bound for specific dimensions
+        - Asymptotic or general result
+        - Other
+    validations:
+      required: true
   - type: dropdown
     id: model
     attributes:
@@ -17,21 +27,20 @@ body:
         - Bidirectional
         - Unidirectional
         - Both
+        - Not applicable
     validations:
       required: true
   - type: textarea
     id: bounds
     attributes:
       label: Bounds
-      description: One line per dimension, as `d value`, meaning that every complete order graph of dimension d has at least `value` edges (e.g. `7 72`).
+      description: For lower bounds, one line per dimension, as `d value`, meaning that every complete order graph of dimension d has at least `value` edges (e.g. `7 72`). Leave empty for general results.
       render: text
-    validations:
-      required: true
   - type: textarea
     id: statement
     attributes:
       label: Statement
-      description: The general result, if any (e.g. a formula valid for all d), in words or LaTeX.
+      description: The result, in words or LaTeX (required for general results).
   - type: input
     id: contributors
     attributes:
@@ -53,4 +62,4 @@ body:
     id: comment
     attributes:
       label: Comment
-      description: Anything you would like to add (optional).
+      description: Anything you would like to add, e.g. whether the proofs were generated or checked with AI tools.
