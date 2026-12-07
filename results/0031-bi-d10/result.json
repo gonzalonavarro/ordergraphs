@@ -1,0 +1,15 @@
+{
+  "model": "bi",
+  "d": 10,
+  "edges": 835,
+  "date": "2026-12-07",
+  "contributors": "Manuel Cáceres",
+  "method": "Lift of the d = 9 graph with 378 edges, layer found with CP-SAT",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 7,
+    "user": "elarielcl"
+  }
+}
