@@ -27,7 +27,11 @@
 * Si un contribuyente manda un resultado por correo, puedes crear tú mismo el issue con el
   formulario (botón *Submit a new result* de la página) y aprobarlo.
 
-## Cotas inferiores
+## Cotas inferiores y resultados generales
+
+* El formulario "Claim" sirve para dos cosas: cotas inferiores numéricas para valores concretos de
+  d, y resultados generales (por ejemplo, asintóticos) que no se reducen a números. Los generales
+  se publican igual, como **unverified claim** en la sección "Claims", pero no afectan la tabla.
 
 * Las cotas inferiores llegan con otro formulario ("Lower-bound claim") y la etiqueta
   `lower-bound`. El bot no puede verificar la demostración: solo revisa que esté bien escrita, que

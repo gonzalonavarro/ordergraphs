@@ -23,7 +23,7 @@ from ordergraph import (GraphError, edge_list, lower_bound, missing_requirements
 
 FIELDS = {"Model": "model", "Dimension d": "d", "Graph": "graph", "Contributors": "contributors",
           "Method": "method", "Reference": "reference", "Link": "url", "Comment": "comment",
-          "Bounds": "bounds", "Statement": "statement"}
+          "Bounds": "bounds", "Statement": "statement", "Type": "type"}
 MAXLEN = {"contributors": 300, "method": 500, "reference": 500, "url": 300, "comment": 2000,
           "bounds": 2000, "statement": 2000}
 
@@ -89,11 +89,21 @@ def validate(raw):
     return model, d, E, missing
 
 
+CLAIM_TYPES = {"lower": "lower-bound", "asymp": "asymptotic", "other": "other"}
+
+
 def validate_claim(raw):
+    t = raw.get("type", "").lower()
+    if not t:   # submitted with the earlier form, which had no Type field
+        has_bounds = re.search(r"\d", re.sub(r"_No response_", "", raw.get("bounds", "")))
+        t = "lower" if has_bounds else "other"
+    ctype = next((v for k, v in CLAIM_TYPES.items() if t.startswith(k)), None)
+    if ctype is None:
+        raise SubmissionError("the type must be Lower bound, Asymptotic or general result, or Other")
     m = raw.get("model", "").lower()
     model = "both" if m.startswith("both") else "bi" if m.startswith("bi") else \
-        "uni" if m.startswith("uni") else None
-    if model is None:
+        "uni" if m.startswith("uni") else "none" if m.startswith("not") else None
+    if model is None or (model == "none" and ctype == "lower-bound"):
         raise SubmissionError("the model must be Bidirectional, Unidirectional, or Both")
     bounds = {}
     text = re.sub(r"^```\w*\s*$", "", raw.get("bounds", ""), flags=re.M)
@@ -108,8 +118,10 @@ def validate_claim(raw):
         if not 3 <= d <= 30:
             raise SubmissionError(f"d = {d} is out of range (3 to 30)")
         bounds[d] = v
-    if not bounds:
+    if ctype == "lower-bound" and not bounds:
         raise SubmissionError("please list at least one bound, as 'd value' per line")
+    if ctype != "lower-bound" and not (raw.get("statement", "").strip() or raw.get("comment", "").strip()):
+        raise SubmissionError("please state the result in the Statement field")
     if not raw.get("contributors", "").strip():
         raise SubmissionError("please give the name of the contributors")
     if not (raw.get("reference", "").strip() or raw.get("url", "").strip()):
@@ -121,7 +133,7 @@ def validate_claim(raw):
     if url and not re.match(r"^https?://\S+$", url):
         raise SubmissionError("the link must be a single http(s) URL")
     notes = []
-    models = ["bi", "uni"] if model == "both" else [model]
+    models = ["bi", "uni"] if model == "both" else [] if model == "none" else [model]
     for mo in models:
         name = "unidirectional" if mo == "uni" else "bidirectional"
         for d, v in sorted(bounds.items()):
@@ -135,18 +147,19 @@ def validate_claim(raw):
             else:
                 notes.append(f"d = {d} ({name}): {v} improves the proven bound {lb}"
                              + (f"; best known graph {best}." if best else "."))
-    return model, bounds, notes
+    return ctype, model, bounds, notes
 
 
 def check_claim(raw, report_file):
     lines, ok = [], False
     try:
-        model, bounds, notes = validate_claim(raw)
+        ctype, model, bounds, notes = validate_claim(raw)
         ok = True
-        lines.append("✅ The claim is well formed and consistent with the verified graphs. Lower bounds "
-                     "cannot be checked automatically; once approved, it will be listed as an "
+        lines.append("✅ The claim is well formed" + (" and consistent with the verified graphs" if bounds else "")
+                     + ". Proofs cannot be checked automatically; once approved, it will be listed as an "
                      "**unverified claim**.")
-        lines += [""] + [f"* {n}" for n in notes]
+        if notes:
+            lines += [""] + [f"* {n}" for n in notes]
     except SubmissionError as e:
         lines.append(f"❌ The claim could not be accepted: {e}.")
         lines.append("\nYou can edit the issue to fix it; it will be checked again.")
@@ -156,7 +169,7 @@ def check_claim(raw, report_file):
 
 
 def add_claim(raw, issue, user):
-    model, bounds, _ = validate_claim(raw)
+    ctype, model, bounds, _ = validate_claim(raw)
     cdir = os.path.join(ROOT, "claims")
     os.makedirs(cdir, exist_ok=True)
     n = 1 + max([int(x[:4]) for x in os.listdir(cdir) if x[:4].isdigit()] or [0])
@@ -164,7 +177,7 @@ def add_claim(raw, issue, user):
     os.makedirs(os.path.join(cdir, cid))
     ref_text = raw.get("reference", "").strip()
     url = raw.get("url", "").strip()
-    rec = {"model": model, "bounds": {str(d): v for d, v in sorted(bounds.items())},
+    rec = {"type": ctype, "model": model, "bounds": {str(d): v for d, v in sorted(bounds.items())},
            "statement": raw.get("statement", "").strip(),
            "contributors": raw["contributors"].strip(),
            "reference": {"text": ref_text or url, "url": url},

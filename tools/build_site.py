@@ -50,7 +50,8 @@ def load():
 
 
 def load_claims():
-    """Lower-bound claims: claims/NNNN-*/claim.json, with status "claimed" or "accepted"."""
+    """Claims: claims/NNNN-*/claim.json, with status "claimed" or "accepted", and type
+    "lower-bound" (numeric bounds per d, shown in the table), "asymptotic", or "other"."""
     claims = []
     cdir = os.path.join(ROOT, "claims")
     if not os.path.isdir(cdir):
@@ -66,7 +67,9 @@ def load_claims():
 
 
 def claim_models(c):
-    return ["bi", "uni"] if c["model"] == "both" else [c["model"]]
+    if c.get("type", "lower-bound") != "lower-bound":
+        return []
+    return ["bi", "uni"] if c["model"] == "both" else [] if c["model"] == "none" else [c["model"]]
 
 
 def build():
@@ -204,10 +207,15 @@ def build():
         acc = c.get("status") == "accepted"
         badge = ('<span class="tag opt">accepted</span>' if acc
                  else '<span class="tag claim">unverified claim</span>')
-        mname = {"bi": "bidirectional", "uni": "unidirectional", "both": "both models"}[c["model"]]
-        bl = ", ".join(f"<i>d</i>&nbsp;=&nbsp;{d}: &ge;&nbsp;{v}" for d, v in sorted(c["bounds"].items()))
+        mname = {"bi": "bidirectional model", "uni": "unidirectional model", "both": "both models",
+                 "none": ""}[c["model"]]
+        tname = {"lower-bound": "Lower bound", "asymptotic": "Asymptotic or general result",
+                 "other": "Other"}[c.get("type", "lower-bound")]
         ref = c.get("reference") or {}
-        body = [f'<p><b>Bounds ({mname}).</b> {bl}</p>']
+        body = [f'<p><b>{tname}</b>' + (f' ({mname})' if mname else "") + '.</p>']
+        if c["bounds"]:
+            bl = ", ".join(f"<i>d</i>&nbsp;=&nbsp;{d}: &ge;&nbsp;{v}" for d, v in sorted(c["bounds"].items()))
+            body.append(f'<p><b>Bounds.</b> {bl}</p>')
         if c.get("statement"):
             body.append(f'<p><b>Statement.</b> {esc(c["statement"])}</p>')
         if ref.get("text") or ref.get("url"):
@@ -237,7 +245,7 @@ def build():
     data = [{k: v for k, v in r.items() if not k.startswith("_")} for r in results]
     json.dump(data, open(os.path.join(out, "results.json"), "w", encoding="utf-8"),
               indent=1, ensure_ascii=False)
-    print(f"built docs/ with {len(results)} results and {len(claims)} lower-bound claims")
+    print(f"built docs/ with {len(results)} results and {len(claims)} claims")
 
 
 TEMPLATE = """<!doctype html>
@@ -315,7 +323,7 @@ worst-case optimal joins in every attribute order; their number of edges is the 
 tracks the smallest complete order graphs known.</p>
 <p>Background and lower bounds: {paper}</p>
 <nav><a href="#bi">Bidirectional results</a><a href="#uni">Unidirectional results</a>
-<a href="#claims">Lower-bound claims</a><a href="#format">Graph format</a><a href="#contribute">Contribute</a></nav>
+<a href="#claims">Claims</a><a href="#format">Graph format</a><a href="#contribute">Contribute</a></nav>
 
 <h2 id="summary">Current best sizes</h2>
 {table}
@@ -327,13 +335,14 @@ listed graph has been checked mechanically for completeness.</p>
 
 {sections}
 
-<h2 id="claims">Lower-bound claims</h2>
-<p>Lower bounds cannot be checked mechanically, so claims are listed here as they are received, marked as
-<span class="tag claim">unverified claim</span>, and only used in the table once they have been
-<span class="tag opt">accepted</span> (for example, after peer review or a check by the maintainer). The only
-automatic check is that a claimed bound does not exceed the size of a verified graph.</p>
+<h2 id="claims">Claims</h2>
+<p>Lower bounds and general results (for example, asymptotic ones) cannot be checked mechanically, so they are
+listed here as they are received, marked as <span class="tag claim">unverified claim</span>, until they are
+<span class="tag opt">accepted</span> (for example, after peer review or a check by the maintainer). Only accepted
+lower bounds are used in the table. The only automatic check is that a claimed lower bound does not exceed the
+size of a verified graph.</p>
 {claims}
-<p><a class="button secondary" href="{submit_lb}">Submit a lower-bound claim</a></p>
+<p><a class="button secondary" href="{submit_lb}">Submit a claim</a></p>
 
 <h2 id="format">Graph format</h2>
 <p>Each graph can be downloaded as an edge list: one edge per line, written as the source order and the label,
@@ -361,7 +370,7 @@ Paste the graph in either format above, and add your name, the method, and optio
 comment. The graph is checked automatically within a few minutes, and the result appears here once the
 maintainer approves it.</p>
 <p><a class="button" href="{submit}">Submit a new result</a></p>
-<p class="muted">Lower bounds are submitted separately; see <a href="#claims">lower-bound claims</a>.</p>
+<p class="muted">Lower bounds and general results are submitted separately; see <a href="#claims">claims</a>.</p>
 
 <footer>Maintained by {maintainer}. Data and code: <a href="{repo}">{repo}</a>.</footer>
 </main>

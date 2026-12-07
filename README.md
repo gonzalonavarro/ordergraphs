@@ -8,10 +8,10 @@ published from `docs/` with GitHub Pages.
 graph is verified automatically and a bot comments on the issue; once the maintainer approves it,
 it is added to the page.
 
-**To report a lower bound**, open a [lower-bound claim](../../issues/new?template=lower-bound.yml),
-with a proof or a reference. Lower bounds cannot be verified automatically: once approved, they
-are listed as unverified claims, and they are used in the table only after the maintainer marks
-them as accepted.
+**To report a lower bound or a general result** (e.g., an asymptotic one), open a
+[claim](../../issues/new?template=lower-bound.yml), with a proof or a reference. Claims cannot be
+verified automatically: once approved, they are listed as unverified claims, and lower bounds are
+used in the table only after the maintainer marks them as accepted.
 
 ## Layout
 
