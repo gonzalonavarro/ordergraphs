@@ -1,0 +1,15 @@
+{
+  "model": "uni",
+  "d": 10,
+  "edges": 1320,
+  "date": "2026-12-07",
+  "contributors": "Manuel Caceres",
+  "method": "Rotation-symmetric greedy construction (1260 edges, 60 requirements unserved), completed with 60 repair edges.",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 9,
+    "user": "elarielcl"
+  }
+}
