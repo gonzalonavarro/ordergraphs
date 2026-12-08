@@ -14,6 +14,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,9 @@ def parse_body(text):
         key = FIELDS.get(parts[i].strip())
         if key:
             val = parts[i + 1].strip()
-            raw[key] = "" if val == "_No response_" else val
+            val = "" if val == "_No response_" else val
+            # drop the code fences that GitHub adds around "render: text" fields, or users type
+            raw[key] = re.sub(r"^```[\w-]*[ \t]*$\n?", "", val, flags=re.M).strip()
     return raw
 
 
@@ -168,11 +171,25 @@ def check_claim(raw, report_file):
     return 0 if ok else 1
 
 
+def entry_number(base, fname, issue):
+    """Number for a new entry; if an entry from the same issue exists, it is removed and its
+    number is reused, so approving an issue again updates its entry instead of duplicating it."""
+    os.makedirs(base, exist_ok=True)
+    for x in sorted(os.listdir(base)):
+        p = os.path.join(base, x, fname)
+        if x[:4].isdigit() and os.path.isfile(p):
+            sub = json.load(open(p, encoding="utf-8")).get("submission") or {}
+            if sub.get("issue") == int(issue):
+                shutil.rmtree(os.path.join(base, x))
+                return int(x[:4])
+    return 1 + max([int(x[:4]) for x in os.listdir(base) if x[:4].isdigit()] or [0])
+
+
 def add_claim(raw, issue, user):
     ctype, model, bounds, _ = validate_claim(raw)
     cdir = os.path.join(ROOT, "claims")
     os.makedirs(cdir, exist_ok=True)
-    n = 1 + max([int(x[:4]) for x in os.listdir(cdir) if x[:4].isdigit()] or [0])
+    n = entry_number(cdir, "claim.json", issue)
     cid = f"{n:04d}-{model}"
     os.makedirs(os.path.join(cdir, cid))
     ref_text = raw.get("reference", "").strip()
@@ -238,7 +255,7 @@ def add(body_file, issue, user):
     if missing:
         raise SubmissionError("the graph is not complete")
     rdir = os.path.join(ROOT, "results")
-    n = 1 + max([int(x[:4]) for x in os.listdir(rdir) if x[:4].isdigit()] or [0])
+    n = entry_number(rdir, "result.json", issue)
     rid = f"{n:04d}-{model}-d{d}"
     os.makedirs(os.path.join(rdir, rid))
     ref_text = raw.get("reference", "").strip()
