@@ -442,5 +442,21 @@
    "user": "elarielcl"
   },
   "id": "0032-uni-d10"
+ },
+ {
+  "model": "bi",
+  "d": 7,
+  "edges": 74,
+  "date": "2026-12-14",
+  "contributors": "Manuel Cáceres",
+  "method": "CaDiCaL SAT search over 4-window graphs with excess-bit cardinality encoding, symmetry-breaking repair from a Z5 near-solution, and SAT-based LNS",
+  "reference": null,
+  "comment": "",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 11,
+   "user": "elarielcl"
+  },
+  "id": "0033-bi-d7"
  }
 ]
