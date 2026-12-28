@@ -2,9 +2,9 @@
 """Check a result or a lower-bound claim submitted through the GitHub issue forms, and add it
 once approved. The kind of submission is recognized from the form fields.
 
-  python3 tools/submission.py check BODY_FILE REPORT_FILE
+  python3 tools/submission.py check BODY_FILE REPORT_FILE [COMMENTS_FILE]
       Parses and verifies the submission; writes a Markdown report. Exit 0 if valid.
-  python3 tools/submission.py add BODY_FILE ISSUE_NUMBER GITHUB_USER
+  python3 tools/submission.py add BODY_FILE ISSUE_NUMBER GITHUB_USER [COMMENTS_FILE]
       Verifies again and writes results/NNNN-model-dD/{result.json,graph.txt}, or, for a
       lower-bound claim, claims/NNNN-model/claim.json with status "claimed".
 
@@ -58,6 +58,15 @@ def best_known(model, d):
     return best
 
 
+EDGE_LINE = re.compile(r"^\s*(?:[\d,]+\s+\d+|\d+\s*:\s*[\d\[\]*\s]+)\s*$")
+
+
+def graph_lines(text):
+    """The lines of text that look like graph lines (edge list or compact format)."""
+    text = re.sub(r"^```[\w-]*[ \t]*$", "", text or "", flags=re.M)
+    return [ln for ln in text.split("\n") if EDGE_LINE.match(ln)]
+
+
 def validate(raw):
     model_txt = raw.get("model", "").lower()
     if model_txt.startswith("bi"):
@@ -70,8 +79,15 @@ def validate(raw):
         d_claimed = int(raw.get("d", "").strip())
     except ValueError:
         raise SubmissionError("the dimension d must be an integer")
-    graph = raw.get("graph", "")
-    graph = re.sub(r"^```\w*\s*$", "", graph, flags=re.M)   # drop code fences, if any
+    # The graph is taken from the Graph field; if the field has no graph lines (e.g., the graph is
+    # too large for the issue body), from the comments of the issue author.
+    lines = graph_lines(raw.get("graph", ""))
+    if not lines:
+        lines = graph_lines(raw.get("_comments", ""))
+    if not lines:
+        raise SubmissionError("no graph found in the Graph field, nor in comments by the author of the "
+                          "issue (one edge per line as 'order label', or 'start: code')")
+    graph = "\n".join(lines)
     try:
         d, E = parse_graph(graph)
     except GraphError as e:
@@ -208,8 +224,15 @@ def add_claim(raw, issue, user):
     return cid
 
 
-def check(body_file, report_file):
+def read_submission(body_file, comments_file=None):
     raw = parse_body(open(body_file, encoding="utf-8").read())
+    if comments_file and os.path.isfile(comments_file):
+        raw["_comments"] = open(comments_file, encoding="utf-8").read()
+    return raw
+
+
+def check(body_file, report_file, comments_file=None):
+    raw = read_submission(body_file, comments_file)
     if "bounds" in raw:
         return check_claim(raw, report_file)
     lines = []
@@ -247,8 +270,8 @@ def check(body_file, report_file):
     return 0 if ok else 1
 
 
-def add(body_file, issue, user):
-    raw = parse_body(open(body_file, encoding="utf-8").read())
+def add(body_file, issue, user, comments_file=None):
+    raw = read_submission(body_file, comments_file)
     if "bounds" in raw:
         return add_claim(raw, issue, user)
     model, d, E, missing = validate(raw)
@@ -276,11 +299,11 @@ def add(body_file, issue, user):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "check":
-        sys.exit(check(sys.argv[2], sys.argv[3]))
-    elif len(sys.argv) == 5 and sys.argv[1] == "add":
+    if len(sys.argv) in (4, 5) and sys.argv[1] == "check":
+        sys.exit(check(*sys.argv[2:]))
+    elif len(sys.argv) in (5, 6) and sys.argv[1] == "add":
         try:
-            add(sys.argv[2], sys.argv[3], sys.argv[4])
+            add(*sys.argv[2:])
         except SubmissionError as e:
             sys.exit(f"cannot add: {e}")
     else:
