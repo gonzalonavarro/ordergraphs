@@ -1,0 +1,20 @@
+{
+  "type": "lower-bound",
+  "model": "bi",
+  "bounds": {
+    "7": 71
+  },
+  "statement": "Every complete bidirectional order graph of dimension 7 has at least 71 edges, one more than the counting bound of 70.",
+  "contributors": "Dev Lakhani",
+  "reference": {
+    "text": "Counting argument plus a SAT proof, written out in the first comment on this issue",
+    "url": "https://github.com/gonzalonavarro/ordergraphs/issues/15#issuecomment-8049019698"
+  },
+  "comment": "The reduction from order graphs to the formula is a written argument, not formalized. The unsatisfiability certificates were checked in Lean 4. Produced with substantial help from AI tools.",
+  "date": "2026-12-28",
+  "status": "claimed",
+  "submission": {
+    "issue": 15,
+    "user": "hellomate2"
+  }
+}
