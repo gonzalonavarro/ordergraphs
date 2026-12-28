@@ -554,5 +554,21 @@
    "user": "hellomate2"
   },
   "id": "0039-bi-d11"
+ },
+ {
+  "model": "bi",
+  "d": 12,
+  "edges": 3384,
+  "date": "2026-12-28",
+  "contributors": "eulari",
+  "method": "Simulated annealing over Z_12-invariant graphs in which every node has in-degree 1, with the last layer of leaves completed by a MILP; solver written and run by AI coding agents.",
+  "reference": null,
+  "comment": "3384 edges; lower bound 3168.",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 19,
+   "user": "eulari"
+  },
+  "id": "0040-bi-d12"
  }
 ]
