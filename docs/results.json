@@ -522,5 +522,21 @@
    "user": "hellomate2"
   },
   "id": "0037-uni-d11"
+ },
+ {
+  "model": "uni",
+  "d": 12,
+  "edges": 5544,
+  "date": "2026-12-28",
+  "contributors": "Dev Lakhani",
+  "method": "Simulated annealing over graphs with rotation symmetry (i to i+1 mod 12), minimizing unserved requirements",
+  "reference": null,
+  "comment": "5544 edges, which meets the lower bound of 5544, so it is optimal. Found with substantial help from AI tools and verified with three separate checkers, including tools/ordergraph.py from this repository. I am happy to resubmit it in whatever form is easiest to add.",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 16,
+   "user": "hellomate2"
+  },
+  "id": "0038-uni-d12"
  }
 ]
