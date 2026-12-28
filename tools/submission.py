@@ -79,23 +79,34 @@ def validate(raw):
         d_claimed = int(raw.get("d", "").strip())
     except ValueError:
         raise SubmissionError("the dimension d must be an integer")
-    # The graph is taken from the Graph field; if the field has no graph lines (e.g., the graph is
-    # too large for the issue body), from the comments of the issue author.
-    lines = graph_lines(raw.get("graph", ""))
-    if not lines:
-        lines = graph_lines(raw.get("_comments", ""))
-    if not lines:
+    # The graph can be in the Graph field, in comments by the author of the issue (when it is too
+    # large for the issue body), or split between both. We try the field, the comments, and their
+    # union (without repeated lines), and keep the first one that gives a complete graph.
+    field = graph_lines(raw.get("graph", ""))
+    comments = graph_lines(raw.get("_comments", ""))
+    union = list(dict.fromkeys(ln.strip() for ln in field + comments))
+    candidates = [c for c in (field, comments, union) if c]
+    if not candidates:
         raise SubmissionError("no graph found in the Graph field, nor in comments by the author of the "
-                          "issue (one edge per line as 'order label', or 'start: code')")
-    graph = "\n".join(lines)
-    try:
-        d, E = parse_graph(graph)
-    except GraphError as e:
-        raise SubmissionError(f"the graph could not be read: {e}")
-    if d != d_claimed:
-        raise SubmissionError(f"the graph has dimension {d}, but the form says d = {d_claimed}")
-    if d < 3 or d > 12:
-        raise SubmissionError("only dimensions 3 to 12 are accepted")
+                              "issue (one edge per line as 'order label', or 'start: code')")
+    chosen, error = None, None
+    for lines in candidates:
+        try:
+            d, E = parse_graph("\n".join(lines))
+        except GraphError as e:
+            error = e
+            continue
+        if d != d_claimed or not 3 <= d <= 12:
+            error = GraphError(f"the graph has dimension {d}, but the form says d = {d_claimed}"
+                               if d != d_claimed else "only dimensions 3 to 12 are accepted")
+            continue
+        missing = missing_requirements(E, d, model == "uni")
+        chosen = (d, E, missing)
+        if not missing:
+            break
+    if chosen is None:
+        raise SubmissionError(f"the graph could not be read: {error}")
+    d, E, missing = chosen
     if not raw.get("contributors", "").strip():
         raise SubmissionError("please give the name of the contributors")
     for k, n in MAXLEN.items():
@@ -104,7 +115,6 @@ def validate(raw):
     url = raw.get("url", "").strip()
     if url and not re.match(r"^https?://\S+$", url):
         raise SubmissionError("the link must be a single http(s) URL")
-    missing = missing_requirements(E, d, model == "uni")
     return model, d, E, missing
 
 
