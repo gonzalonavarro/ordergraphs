@@ -458,5 +458,21 @@
    "user": "elarielcl"
   },
   "id": "0033-bi-d7"
+ },
+ {
+  "model": "bi",
+  "d": 11,
+  "edges": 1540,
+  "date": "2026-12-28",
+  "contributors": "eulari",
+  "method": "Simulated annealing over Z_11-invariant graphs in which every node has in-degree 1; solver written and run by AI coding agents.",
+  "reference": null,
+  "comment": "1540 edges; lower bound 1386.",
+  "graph": "graph.txt",
+  "submission": {
+   "issue": 18,
+   "user": "eulari"
+  },
+  "id": "0034-bi-d11"
  }
 ]
