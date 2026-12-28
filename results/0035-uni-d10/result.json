@@ -1,0 +1,15 @@
+{
+  "model": "uni",
+  "d": 10,
+  "edges": 1260,
+  "date": "2026-12-28",
+  "contributors": "Dev Lakhani",
+  "method": "Simulated annealing over graphs with rotation symmetry (i to i+1 mod 10), minimizing unserved requirements",
+  "reference": null,
+  "comment": "Meets the lower bound of 1260, so it is optimal. Found with substantial help from AI tools and verified with three separate checkers, including the one in this repository. Submitted from the command line in the form's format, so the new-result label may be missing and the automatic check may need it added.",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 12,
+    "user": "hellomate2"
+  }
+}

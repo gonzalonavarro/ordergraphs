@@ -92,7 +92,7 @@ tracks the smallest complete order graphs known.</p>
 <tr><th scope="row">7</th><td class="num lb">70</td><td class="cl"><a class="claimed" href="#0003-bi" title="unverified claim">(71?)</a></td><td class="num best"><a href="#0033-bi-d7">74</a></td><td><span class="gap">+5.7%</span></td><td class="num lb">140</td><td class="cl"></td><td class="num best"><a href="#0024-uni-d7">140</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">8</th><td class="num lb">168</td><td class="cl"></td><td class="num best"><a href="#0029-bi-d8">168</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">280</td><td class="cl"></td><td class="num best"><a href="#0027-uni-d8">280</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">9</th><td class="num lb">378</td><td class="cl"></td><td class="num best"><a href="#0030-bi-d9">378</a></td><td><span class="tag opt">optimal</span></td><td class="num lb">630</td><td class="cl"></td><td class="num best"><a href="#0028-uni-d9">630</a></td><td><span class="tag opt">optimal</span></td></tr>
-<tr><th scope="row">10</th><td class="num lb">756</td><td class="cl"></td><td class="num best"><a href="#0031-bi-d10">835</a></td><td><span class="gap">+10.4%</span></td><td class="num lb">1260</td><td class="cl"></td><td class="num best"><a href="#0032-uni-d10">1320</a></td><td><span class="gap">+4.8%</span></td></tr>
+<tr><th scope="row">10</th><td class="num lb">756</td><td class="cl"></td><td class="num best"><a href="#0031-bi-d10">835</a></td><td><span class="gap">+10.4%</span></td><td class="num lb">1260</td><td class="cl"></td><td class="num best"><a href="#0035-uni-d10">1260</a></td><td><span class="tag opt">optimal</span></td></tr>
 <tr><th scope="row">11</th><td class="num lb">1386</td><td class="cl"></td><td class="num best"><a href="#0034-bi-d11">1540</a></td><td><span class="gap">+11.1%</span></td><td class="num lb">2772</td><td class="cl"></td><td class="num">&ndash;</td><td></td></tr>
 </tbody></table></div>
 <p class="muted">Lower bounds: max<sub><i>m</i></sub> C(<i>d</i>,<i>m</i>)&lceil;<i>m</i>/2&rceil; (bidirectional) and
@@ -304,8 +304,11 @@ listed graph has been checked mechanically for completeness.</p>
 </li></ul>
 </section><section class="cell" id="uni-d10">
 <h3><i>d</i> = 10 <span class="muted">&middot; lower bound 1260</span></h3>
-<ul class="entries"><li class="entry best" id="0032-uni-d10">
-<div class="head"><span class="size">1320 edges</span><span class="tag">best known</span><span class="who">Manuel Caceres</span><span class="when">2026-12-07</span></div>
+<ul class="entries"><li class="entry best" id="0035-uni-d10">
+<div class="head"><span class="size">1260 edges</span><span class="tag">best known</span><span class="who">Dev Lakhani</span><span class="when">2026-12-28</span></div>
+<p><b>Method.</b> Simulated annealing over graphs with rotation symmetry (i to i+1 mod 10), minimizing unserved requirements</p><p><b>Comment.</b> Meets the lower bound of 1260, so it is optimal. Found with substantial help from AI tools and verified with three separate checkers, including the one in this repository. Submitted from the command line in the form&#x27;s format, so the new-result label may be missing and the automatic check may need it added.</p><p>Graph: <a href="graphs/0035-uni-d10.txt" download>edge list</a> (verified complete).</p>
+</li><li class="entry" id="0032-uni-d10">
+<div class="head"><span class="size">1320 edges</span><span class="who">Manuel Caceres</span><span class="when">2026-12-07</span></div>
 <p><b>Method.</b> Rotation-symmetric greedy construction (1260 edges, 60 requirements unserved), completed with 60 repair edges.</p><p>Graph: <a href="graphs/0032-uni-d10.txt" download>edge list</a> (verified complete).</p>
 </li></ul>
 </section>
