@@ -1,6 +1,7 @@
 # All the automation of the site, in one file.
 #   check   - verifies a submitted result (issue labeled new-result) or checks that a lower-bound
-#             claim (issue labeled lower-bound) is well formed, and comments.
+#             claim (issue labeled lower-bound) is well formed, and comments. Runs when the issue
+#             is opened or edited, or when one of those labels is added by hand.
 #             Limits: 5 minutes per run, at most 5 submissions per person in 24 hours (owner exempt),
 #             and a newer edit of the same issue cancels the older run.
 #   add     - when the repository owner labels a submission "approved": checks it again, adds it
@@ -22,7 +23,9 @@ jobs:
   check:
     if: >-
       github.event_name == 'issues' &&
-      (github.event.action == 'opened' || github.event.action == 'edited') &&
+      (github.event.action == 'opened' || github.event.action == 'edited' ||
+       (github.event.action == 'labeled' &&
+        (github.event.label.name == 'new-result' || github.event.label.name == 'lower-bound'))) &&
       (contains(github.event.issue.labels.*.name, 'new-result') ||
        contains(github.event.issue.labels.*.name, 'lower-bound')) &&
       github.event.issue.state == 'open'
