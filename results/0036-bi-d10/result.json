@@ -1,0 +1,15 @@
+{
+  "model": "bi",
+  "d": 10,
+  "edges": 756,
+  "date": "2026-12-28",
+  "contributors": "Dev Lakhani",
+  "method": "Simulated annealing over graphs with a 9-cycle label symmetry (label 10 fixed), exactly three 5-label windows per 5-set, minimizing unserved requirements",
+  "reference": null,
+  "comment": "Meets the lower bound of 756, so it is optimal. Found with substantial help from AI tools and verified with three separate checkers, including the one in this repository. Submitted from the command line in the form's format, so the new-result label may be missing and the automatic check may need it added.",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 13,
+    "user": "hellomate2"
+  }
+}
