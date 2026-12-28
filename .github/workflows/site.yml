@@ -1,7 +1,8 @@
 # All the automation of the site, in one file.
 #   check   - verifies a submitted result (issue labeled new-result) or checks that a lower-bound
 #             claim (issue labeled lower-bound) is well formed, and comments. Runs when the issue
-#             is opened or edited, or when one of those labels is added by hand.
+#             is opened or edited, when one of those labels is added by hand, or when the author
+#             of the issue comments (large graphs can be given in comments by the author).
 #             Limits: 5 minutes per run, at most 5 submissions per person in 24 hours (owner exempt),
 #             and a newer edit of the same issue cancels the older run.
 #   add     - when the repository owner labels a submission "approved": checks it again, adds it
@@ -12,6 +13,8 @@ name: Site
 on:
   issues:
     types: [opened, edited, labeled]
+  issue_comment:
+    types: [created, edited]
   push:
     branches: [main]
     paths: ["results/**", "claims/**", "data/**", "tools/**"]
@@ -22,10 +25,12 @@ permissions:
 jobs:
   check:
     if: >-
-      github.event_name == 'issues' &&
-      (github.event.action == 'opened' || github.event.action == 'edited' ||
-       (github.event.action == 'labeled' &&
-        (github.event.label.name == 'new-result' || github.event.label.name == 'lower-bound'))) &&
+      ((github.event_name == 'issues' &&
+        (github.event.action == 'opened' || github.event.action == 'edited' ||
+         (github.event.action == 'labeled' &&
+          (github.event.label.name == 'new-result' || github.event.label.name == 'lower-bound')))) ||
+       (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+        github.event.comment.user.login == github.event.issue.user.login)) &&
       (contains(github.event.issue.labels.*.name, 'new-result') ||
        contains(github.event.issue.labels.*.name, 'lower-bound')) &&
       github.event.issue.state == 'open'
@@ -59,9 +64,14 @@ jobs:
         if: env.LIMITED == '0'
         env:
           BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
         run: |
           printf '%s' "$BODY" > body.md
-          if timeout 240 python3 tools/submission.py check body.md report.md; then
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" \
+            --jq ".[] | select(.user.login == \"$AUTHOR\") | .body" > comments.md || true
+          if timeout 240 python3 tools/submission.py check body.md report.md comments.md; then
             echo "VALID=1" >> "$GITHUB_ENV"
           else
             echo "VALID=0" >> "$GITHUB_ENV"
@@ -102,9 +112,12 @@ jobs:
           BODY: ${{ github.event.issue.body }}
           NUMBER: ${{ github.event.issue.number }}
           AUTHOR: ${{ github.event.issue.user.login }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
-          python3 tools/submission.py add "$RUNNER_TEMP/body.md" "$NUMBER" "$AUTHOR"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" \
+            --jq ".[] | select(.user.login == \"$AUTHOR\") | .body" > "$RUNNER_TEMP/comments.md" || true
+          python3 tools/submission.py add "$RUNNER_TEMP/body.md" "$NUMBER" "$AUTHOR" "$RUNNER_TEMP/comments.md"
           python3 tools/build_site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
