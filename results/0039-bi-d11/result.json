@@ -1,0 +1,15 @@
+{
+  "model": "bi",
+  "d": 11,
+  "edges": 1573,
+  "date": "2026-12-28",
+  "contributors": "Dev Lakhani",
+  "method": "Simulated annealing over graphs with an 11-element label symmetry, then extra edges added to serve the remaining requirements",
+  "reference": null,
+  "comment": "First entry for bidirectional d = 11, as far as I can see. It is not optimal: the lower bound is 1386. Found with substantial help from AI tools and verified with three separate checkers, including tools/ordergraph.py from this repository. Submitted from the command line in the form format, so the new-result label may need to be added for the automatic check.",
+  "graph": "graph.txt",
+  "submission": {
+    "issue": 17,
+    "user": "hellomate2"
+  }
+}
